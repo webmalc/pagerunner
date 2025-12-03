@@ -10,6 +10,7 @@ type runner struct {
 	config   *config
 }
 
+// run runs the runner with provided args.
 func (r *runner) run(args []string) error {
 	path := args[0]
 
@@ -22,6 +23,7 @@ func (r *runner) run(args []string) error {
 	return nil
 }
 
+// newRunner creates a new runner instance.
 func newRunner(
 	producer urlsProvider,
 	consumer refresher,

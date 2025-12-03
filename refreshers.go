@@ -14,6 +14,7 @@ type requestRefresher struct {
 	config    *config
 }
 
+// run runs the request refresher.
 func (r *requestRefresher) run(ch <-chan string) {
 	var wg sync.WaitGroup
 	limiter := time.Tick(r.config.rateLimit)
@@ -25,6 +26,7 @@ func (r *requestRefresher) run(ch <-chan string) {
 	wg.Wait()
 }
 
+// _refresh refreshes a URL.
 func (r *requestRefresher) _refresh(url string) {
 	req, err := http.NewRequest(http.MethodGet, url, nil) //nolint:noctx // safe source of URLs
 	if err != nil {
@@ -48,6 +50,7 @@ func (r *requestRefresher) _refresh(url string) {
 	}
 }
 
+// newRequestRefresher creates a new request refresher.
 func newRequestRefresher(config *config, logger loggerInterface) *requestRefresher {
 	c := &http.Client{Timeout: config.timeout}
 	return &requestRefresher{

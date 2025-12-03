@@ -15,6 +15,7 @@ type xmlProvider struct {
 	logger loggerInterface
 }
 
+// run runs the XML provider to process sitemap files.
 func (x *xmlProvider) run(path string, ch chan<- string) {
 	x.logger.info("Got sitemaps directory path.", path)
 
@@ -34,6 +35,7 @@ func (x *xmlProvider) run(path string, ch chan<- string) {
 	close(ch)
 }
 
+// extractAndParse extracts and parses a gzip XML file.
 func (x *xmlProvider) extractAndParse(path string, ch chan<- string) {
 	x.logger.info("Opening sitemap file", path)
 	file, err := os.Open(path)
@@ -51,6 +53,7 @@ func (x *xmlProvider) extractAndParse(path string, ch chan<- string) {
 	x.parse(gz, ch)
 }
 
+// parse parses XML data and sends URLs to channel.
 func (x *xmlProvider) parse(reader io.Reader, ch chan<- string) {
 	decoder := xml.NewDecoder(reader)
 	var urlset URLset
@@ -63,6 +66,7 @@ func (x *xmlProvider) parse(reader io.Reader, ch chan<- string) {
 	}
 }
 
+// newXMLProvider creates a new XML provider.
 func newXMLProvider(logger loggerInterface) *xmlProvider {
 	return &xmlProvider{logger: logger}
 }

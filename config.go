@@ -14,6 +14,7 @@ type config struct {
 	maxRequests        int
 }
 
+// newConfig creates and initializes a new config.
 func newConfig() *config {
 	config := &config{}
 	err := config.init()
@@ -28,6 +29,7 @@ func newConfig() *config {
 	return config
 }
 
+// init initializes the configuration.
 func (c *config) init() error {
 	viper.SetConfigName(".pagerunner")
 	viper.AddConfigPath(".")

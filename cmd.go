@@ -7,6 +7,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// validateArgs validates the command arguments.
 func validateArgs(_ *cobra.Command, args []string) error {
 	if len(args) != 1 {
 		return errors.New("path is no provided")
@@ -23,6 +24,7 @@ type commandRouter struct {
 	preloader runnerInterface
 }
 
+// preload preloads pages based on command args.
 func (r *commandRouter) preload(_ *cobra.Command, args []string) {
 	err := r.preloader.run(args)
 	if err != nil {
@@ -46,6 +48,7 @@ func (r *commandRouter) run() {
 	}
 }
 
+// newCommandRouter creates a new command router.
 func newCommandRouter(
 	preloader runnerInterface,
 ) commandRouter {
