@@ -12,12 +12,12 @@ import (
 
 // TODO: test it
 type xmlProvider struct {
-	logger loggerInterface
+	logger LoggerInterface
 }
 
-// run runs the XML provider to process sitemap files.
-func (x *xmlProvider) run(path string, ch chan<- string) {
-	x.logger.info("Got sitemaps directory path.", path)
+// Run runs the XML provider to process sitemap files.
+func (x *xmlProvider) Run(path string, ch chan<- string) {
+	x.logger.Info("Got sitemaps directory path.", path)
 
 	entries, err := os.ReadDir(path)
 	if err != nil {
@@ -37,7 +37,7 @@ func (x *xmlProvider) run(path string, ch chan<- string) {
 
 // extractAndParse extracts and parses a gzip XML file.
 func (x *xmlProvider) extractAndParse(path string, ch chan<- string) {
-	x.logger.info("Opening sitemap file", path)
+	x.logger.Info("Opening sitemap file", path)
 	file, err := os.Open(path)
 	if err != nil {
 		panic(err)
@@ -67,6 +67,6 @@ func (x *xmlProvider) parse(reader io.Reader, ch chan<- string) {
 }
 
 // newXMLProvider creates a new XML provider.
-func newXMLProvider(logger loggerInterface) *xmlProvider {
+func newXMLProvider(logger LoggerInterface) *xmlProvider {
 	return &xmlProvider{logger: logger}
 }

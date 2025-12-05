@@ -12,6 +12,7 @@ type config struct {
 	timeout            time.Duration
 	panicOnServerError bool
 	maxRequests        int
+	userAgent          string
 }
 
 // newConfig creates and initializes a new config.
@@ -25,6 +26,7 @@ func newConfig() *config {
 	config.maxRequests = viper.GetInt("max_requests")
 	config.timeout = viper.GetDuration("timeout")
 	config.panicOnServerError = viper.GetBool("panic_on_server_error")
+	config.userAgent = viper.GetString("user_agent")
 
 	return config
 }
@@ -33,12 +35,20 @@ func newConfig() *config {
 func (c *config) init() error {
 	viper.SetConfigName(".pagerunner")
 	viper.AddConfigPath(".")
-	err := viper.ReadInConfig()
 	viper.SetDefault("rate_limit", "100s")
 	viper.SetDefault("timeout", "60s")
 	viper.SetDefault("max_requests", "10")
 	viper.SetDefault("panic_on_server_error", false)
+	viper.SetDefault(
+		"user_agent", "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+	)
+
+	err := viper.ReadInConfig()
 	if err != nil {
+		// If config file is not found, that's OK - we'll use defaults
+		if _, ok := err.(viper.ConfigFileNotFoundError); ok {
+			return nil
+		}
 		return fmt.Errorf("viper error: %w", err)
 	}
 	return nil

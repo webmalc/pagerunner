@@ -1,0 +1,5 @@
+# rate_limit: 100ms
+# timeout: 60s
+# max_requests: 10
+# panic_on_server_error: false
+# user_agent: Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)

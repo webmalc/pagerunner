@@ -26,7 +26,7 @@ go.work.sum
 
 # env file
 .env
-.pagerunner.*
+.pagerunner.yaml
 pagerunner
 
 # Editor/IDE

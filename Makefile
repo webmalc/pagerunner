@@ -40,7 +40,7 @@ lint:
 	golangci-lint run ./...
 
 install_mockery:
-	go install github.com/vektra/mockery/v2@v2.50.0
+	go install github.com/vektra/mockery/v3@v3.6.1
 
 install_overcover:
 	go install github.com/klmitch/overcover@latest

@@ -5,19 +5,19 @@ import (
 )
 
 type runner struct {
-	producer urlsProvider
-	consumer refresher
+	producer UrlsProvider
+	consumer Refresher
 	config   *config
 }
 
 // run runs the runner with provided args.
-func (r *runner) run(args []string) error {
+func (r *runner) Run(args []string) error {
 	path := args[0]
 
 	var wg sync.WaitGroup
 	ch := make(chan string, r.config.maxRequests)
-	wg.Go(func() { r.producer.run(path, ch) })
-	wg.Go(func() { r.consumer.run(ch) })
+	wg.Go(func() { r.producer.Run(path, ch) })
+	wg.Go(func() { r.consumer.Run(ch) })
 	wg.Wait()
 
 	return nil
@@ -25,8 +25,8 @@ func (r *runner) run(args []string) error {
 
 // newRunner creates a new runner instance.
 func newRunner(
-	producer urlsProvider,
-	consumer refresher,
+	producer UrlsProvider,
+	consumer Refresher,
 	config *config,
 ) *runner {
 	return &runner{
