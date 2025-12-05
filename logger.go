@@ -8,12 +8,12 @@ type logger struct {
 	logger *zap.Logger
 }
 
-// info logs an info message.
+// Info logs an info message.
 func (l *logger) Info(message string, args ...any) {
 	l.logger.Info(message, zap.Any("Args: ", args))
 }
 
-// error logs an error message.
+// Error logs an error message.
 func (l *logger) Error(message string, args ...any) {
 	l.logger.Error(message, zap.Any("Args: ", args))
 }

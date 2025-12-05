@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"time"
 
@@ -18,7 +19,7 @@ type config struct {
 // newConfig creates and initializes a new config.
 func newConfig() *config {
 	config := &config{}
-	err := config.init()
+	err := config._init()
 	if err != nil {
 		panic(err)
 	}
@@ -32,10 +33,11 @@ func newConfig() *config {
 }
 
 // init initializes the configuration.
-func (c *config) init() error {
+func (c *config) _init() error {
+	viper.Reset()
 	viper.SetConfigName(".pagerunner")
 	viper.AddConfigPath(".")
-	viper.SetDefault("rate_limit", "100s")
+	viper.SetDefault("rate_limit", "100ms")
 	viper.SetDefault("timeout", "60s")
 	viper.SetDefault("max_requests", "10")
 	viper.SetDefault("panic_on_server_error", false)
@@ -46,7 +48,8 @@ func (c *config) init() error {
 	err := viper.ReadInConfig()
 	if err != nil {
 		// If config file is not found, that's OK - we'll use defaults
-		if _, ok := err.(viper.ConfigFileNotFoundError); ok {
+		var configNotFound viper.ConfigFileNotFoundError
+		if errors.As(err, &configNotFound) {
 			return nil
 		}
 		return fmt.Errorf("viper error: %w", err)
