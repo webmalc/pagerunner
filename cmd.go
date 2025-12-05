@@ -25,7 +25,7 @@ type commandRouter struct {
 }
 
 // preload preloads pages based on command args.
-func (r *commandRouter) preload(_ *cobra.Command, args []string) {
+func (r *commandRouter) _preload(_ *cobra.Command, args []string) {
 	err := r.preloader.Run(args)
 	if err != nil {
 		panic(err)
@@ -39,7 +39,7 @@ func (r *commandRouter) run() {
 			Use:   "preload {path to directory with sitemap files}. Example preload: /home/sitemaps/",
 			Short: "Preload pages",
 			Args:  _validateArgs,
-			Run:   r.preload,
+			Run:   r._preload,
 		},
 	)
 	err := r.rootCmd.Execute()
