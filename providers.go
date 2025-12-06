@@ -10,7 +10,6 @@ import (
 	"sync"
 )
 
-// TODO: test it
 type xmlProvider struct {
 	logger LoggerInterface
 }
@@ -28,7 +27,7 @@ func (x *xmlProvider) Run(path string, ch chan<- string) {
 	for _, entry := range entries {
 		if strings.HasSuffix(entry.Name(), ".xml.gz") {
 			entry := entry
-			wg.Go(func() { x.extractAndParse(libpath.Join(path, entry.Name()), ch) })
+			wg.Go(func() { x._extractAndParse(libpath.Join(path, entry.Name()), ch) })
 		}
 	}
 	wg.Wait()
@@ -36,7 +35,7 @@ func (x *xmlProvider) Run(path string, ch chan<- string) {
 }
 
 // extractAndParse extracts and parses a gzip XML file.
-func (x *xmlProvider) extractAndParse(path string, ch chan<- string) {
+func (x *xmlProvider) _extractAndParse(path string, ch chan<- string) {
 	x.logger.Info("Opening sitemap file", path)
 	file, err := os.Open(path)
 	if err != nil {
@@ -50,11 +49,11 @@ func (x *xmlProvider) extractAndParse(path string, ch chan<- string) {
 	}
 	defer gz.Close()
 
-	x.parse(gz, ch)
+	x._parse(gz, ch)
 }
 
 // parse parses XML data and sends URLs to channel.
-func (x *xmlProvider) parse(reader io.Reader, ch chan<- string) {
+func (x *xmlProvider) _parse(reader io.Reader, ch chan<- string) {
 	decoder := xml.NewDecoder(reader)
 	var urlset URLset
 	err := decoder.Decode(&urlset)

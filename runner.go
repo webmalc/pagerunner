@@ -10,7 +10,7 @@ type runner struct {
 	config   *config
 }
 
-// run runs the runner with provided args.
+// Run runs the runner with provided args.
 func (r *runner) Run(args []string) error {
 	path := args[0]
 

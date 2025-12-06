@@ -14,8 +14,7 @@ type requestRefresher struct {
 	config    *config
 }
 
-// TODO: change interface to private, test cmd, logger, config, provider
-// run runs the request refresher.
+// Run runs the request refresher.
 func (r *requestRefresher) Run(ch <-chan string) {
 	var wg sync.WaitGroup
 	limiter := time.Tick(r.config.rateLimit)

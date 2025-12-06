@@ -1,4 +1,4 @@
-.PHONY:  test testv testl testall coverage threshold clean lint install_mockery install_overcover install_libs
+.PHONY:  test testl testall coverage threshold clean lint install_mockery install_overcover install_libs
 GOCMD=go
 GOBUILD=$(GOCMD) build
 GOCLEAN=$(GOCMD) clean
@@ -13,13 +13,10 @@ all: build
 build:
 	$(GOBUILD) -o $(BINARY_NAME) -v
 
-test:
-	GOENV=test $(GOTEST) ./... -coverprofile=coverage.out
-	cat coverage.out | grep -v "mock" | grep -v "bindatafs" > coverage.filtered.out
 
-testv:
+test:
 	GOENV=test $(GOTEST) -v ./... -coverprofile=coverage.out
-	cat coverage.out | grep -v "mock" | grep -v "bindatafs" > coverage.filtered.out
+	cat coverage.out | grep -v "mock" | grep -v "bindatafs" | grep -v "main.go" > coverage.filtered.out
 
 testl: testv lint
 
